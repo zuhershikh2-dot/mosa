@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from collections.abc import Mapping
 from inspect import isawaitable
 from typing import AsyncIterator
-from fastapi.middleware.cors import CORSMiddleware
+
 from fastapi import FastAPI
 
 from app.assistant.service import AssistantService
@@ -64,13 +64,6 @@ def create_app(
     """
     settings = settings if settings is not None else get_settings()
     application = FastAPI(
-        application.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
         title=settings.app_name,
         version=settings.app_version,
         debug=settings.debug,
